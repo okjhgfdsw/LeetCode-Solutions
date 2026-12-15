@@ -1,0 +1,37 @@
+class Solution {
+    public boolean isPalindrome(String s) {
+        //ak mutable StingBuilder banao
+        StringBuilder sb=new StringBuilder();
+        for(int i=0;i<s.length();i++){
+            char ch=s.charAt(i);
+            if(Character.isLetterOrDigit(ch)){
+                sb.append(Character.toLowerCase(ch));
+            }
+        }
+        String clean=sb.toString();
+        int l=0;
+        int r=clean.length()-1;
+        while(l<r){
+            if(clean.charAt(l)!=clean.charAt(r)){
+                return false;
+            }
+            l++;
+            r--;
+        }return true;
+    }
+}
+
+//reverse the array of char
+class Solution {
+    public void reverseString(char[] s) {
+        int l=0;
+        int r=s.length-1;
+        while(l<r){
+            char temp=s[l];
+            s[l]=s[r];
+            s[r]=temp;
+            l++;
+            r--;
+        }
+    }
+}
